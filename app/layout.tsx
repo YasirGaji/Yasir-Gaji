@@ -34,6 +34,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <html
         lang="en"
         data-mode={mode}
+        // The pre-paint theme script sets data-theme/class before React
+        // hydrates, so the server and client attributes legitimately differ.
+        suppressHydrationWarning
         {...(theme ? { "data-theme": theme } : {})}
         className={className}
       >

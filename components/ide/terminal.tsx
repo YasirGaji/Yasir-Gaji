@@ -6,7 +6,7 @@ export function Terminal() {
       </div>
       <div className="h-32 overflow-y-auto px-3 py-2 font-mono text-xs">
         <p className="text-fg-ide-comment">
-          # Ask anything about Yasir's work. AI demo lands in Plan 04.
+          # AI assistant coming soon: ask anything about Yasir's work.
         </p>
         <p className="mt-1">
           <span className="text-fg-ide-keyword">$</span>{" "}
