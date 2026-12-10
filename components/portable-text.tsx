@@ -47,7 +47,31 @@ const components: PortableTextComponents = {
         {children}
       </blockquote>
     ),
-    normal: ({ children }) => <p className="my-4 leading-relaxed">{children}</p>,
+    // Empty paragraphs (stray Enter presses in Studio) would render as blank
+    // gaps, so skip them.
+    normal: ({ value, children }) => {
+      const spans = (value.children ?? []) as { text?: string }[];
+      if (spans.every((s) => !s.text?.trim())) return null;
+      return <p className="my-4 leading-relaxed">{children}</p>;
+    },
+  },
+  // Tailwind's preflight strips list styles, so lists need explicit markers.
+  // Nested lists (Studio indent) get a hollow marker and tighter spacing.
+  list: {
+    bullet: ({ children }) => (
+      <ul className="my-4 list-disc space-y-2 pl-6 marker:text-muted-editorial-light dark-editorial:marker:text-muted-editorial-dark [&_ul]:mt-2 [&_ul]:mb-0 [&_ul]:list-[circle]">
+        {children}
+      </ul>
+    ),
+    number: ({ children }) => (
+      <ol className="my-4 list-decimal space-y-2 pl-6 marker:text-muted-editorial-light dark-editorial:marker:text-muted-editorial-dark [&_ol]:mt-2 [&_ol]:mb-0">
+        {children}
+      </ol>
+    ),
+  },
+  listItem: {
+    bullet: ({ children }) => <li className="pl-1 leading-relaxed">{children}</li>,
+    number: ({ children }) => <li className="pl-1 leading-relaxed">{children}</li>,
   },
   marks: {
     link: ({ value, children }) => (
